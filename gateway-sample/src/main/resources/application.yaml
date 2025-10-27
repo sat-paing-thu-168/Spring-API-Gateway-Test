@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: posts-route
+              uri: ${POSTS_ROUTE_URI:http://localhost:8081}
+              predicates:
+                - Path=/posts/**
+              filters:
+                - PrefixPath=/api
+                - AddResponseHeader=X-Powered-By, SPT Gateway Service
